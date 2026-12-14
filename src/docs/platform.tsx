@@ -18,6 +18,7 @@ export const platformGroup: DocGroup = {
             {title:"Create or open a project",detail:"The project groups the repository, policy, people and execution history."},
             {title:"Invite teammates and assign access",detail:"Project access is granted according to role and permission."},
             {title:"Configure and pin the verification policy",detail:"The project selects the policy and environment requirements that should govern the work."},
+            {title:"Request a sandbox",detail:"Use the one-click provisioning path in the product preview. End-to-end allocation and teardown on an authorised runner are still awaiting acceptance."},
             {title:"Submit a run",detail:"Use Submit run as a Developer with project access and a pinned policy. Check the admission record and run state."},
             {title:"Submit the revision and inspect work",detail:"A user submits the commit and follows the run, agent inspection, activity, budget and evidence."},
             {title:"Review decisions and intelligence",detail:"Use the decision and intelligence surfaces to understand the findings and determine what requires attention."}
@@ -25,14 +26,14 @@ export const platformGroup: DocGroup = {
         </>},
         {id:"webapp-current",title:"Current working product capabilities",body:<>
           <p>The 14 December local journey exercised sign-in, project creation, Developer invitation and access, verification policy pinning, Git commit submission, admission inspection, activity / budget / evidence inspection, retry after a lost response, graceful application restart, tamper rejection and access revocation.</p>
-          <p>The <a href="https://github.com/Kshitij-Tripathi87/workflo/blob/5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb/docs/pilot/evidence/MISSION-RELIABILITY/REPORT.md">pinned local acceptance report</a> covers run admission and deterministic inspection. Web sandbox provisioning and broader decision features have separate acceptance work.</p>
+          <p>The <a href="https://github.com/Kshitij-Tripathi87/workflo/blob/5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb/docs/pilot/evidence/MISSION-RELIABILITY/REPORT.md">pinned local acceptance report</a> records 904 distinct automated tests and 14 browser checkpoints for the shared journey. It does not qualify real customer application execution or end-to-end sandbox provisioning on an authorised runner.</p>
           <DataTable headers={["Area","Current interpretation"]} rows={[
             ["Projects and access","Authenticated local journey exercised; role and project boundaries covered in focused tests."],
             ["Verification policy","Policy configuration and pinning exercised in the local workflow."],
-            ["Sandbox creation","The Python CLI documents a development execution path. Web provisioning is a preview design with separate acceptance work."],
+            ["Sandbox creation","The Web App one-click provisioning path and Python CLI development execution path are available in preview; actual authorised-runner allocation, workload execution and teardown remain unqualified."],
             ["Runs and admission","Revision-pinned admission and the inspection mission are exercised; admission is not application QA."],
             ["Activity, budget and evidence","Inspection surfaces exercised; some physical resource measurements remain unavailable in the local mission report."],
-            ["Decision and intelligence","Admission consistency is verified in the pinned build. Broader decision workflows have separate acceptance work."],
+            ["Decision and intelligence","Marked implemented in the current product. Review their inputs and evidence separately from application execution and trusted receipt status."],
             ["Production application execution","Not yet qualified on an authorised runner."]
           ]}/>
         </>},
@@ -114,20 +115,20 @@ export const platformGroup: DocGroup = {
       ]
     },
     {
-      slug:"sandbox-web",title:"Web App sandbox provisioning",summary:"Preview design for requesting a sandbox and tracking provisioning.",status:"design",
+      slug:"sandbox-web",title:"Web App sandbox provisioning",summary:"The one-click sandbox entry point and the end-to-end provisioning evidence still required.",status:"preview",
       sections:[
-        {id:"sandbox-web-purpose",title:"One-click sandbox creation",body:<>
-          <p>One-click provisioning is a preview design for preparing a QA environment from a project workspace. The <a href="https://github.com/Kshitij-Tripathi87/workflo/blob/5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb/docs/pilot/evidence/MISSION-RELIABILITY/REPORT.md">pinned local acceptance report</a> verifies <strong>Submit run</strong> and <strong>Run admission inspection</strong>. It does not record a sandbox being provisioned through the dashboard.</p>
-          <p>The web action is a convenience surface over the same underlying policy, project, environment and runtime constraints. It should not create a less-governed sandbox than the CLI path.</p>
+        {id:"sandbox-web-purpose",title:"One-click sandbox provisioning",body:<>
+          <p>The shared Web App has a one-click sandbox provisioning path in the current product preview. The 14 December mission-reliability report verifies commit admission and deterministic inspection, but does not record a complete authorised-runner sandbox provisioning journey. The provisioning control is therefore not counted as end-to-end qualified yet.</p>
+          <p>Acceptance must prove that the selected project, commit and pinned policy create a real sandbox on the authorised runner, attach the sandbox to the same run, record its assigned runtime and resources, and verify teardown. A button click or sandbox record alone is not sufficient proof.</p>
         </>},
-        {id:"sandbox-web-steps",title:"Proposed browser workflow",body:<>
+        {id:"sandbox-web-steps",title:"Required provisioning acceptance",body:<>
           <StepList items={[
             {title:"Open the project",detail:"Sign in and choose the project that owns the repository and policy."},
-            {title:"Review repository and policy",detail:"Confirm the source, revision, verification policy and environment that should be used."},
-            {title:"Choose the sandbox configuration",detail:"Select the available runtime profile, image / pool and resource bounds exposed in the current environment."},
-            {title:"Create the sandbox",detail:"The proposed action submits a provisioning request. The request should be validated against project permissions and policy before resources are provisioned."},
-            {title:"Inspect sandbox state",detail:"Review the generated identifier, current state, assigned environment and any startup or provisioning errors."},
-            {title:"Submit or attach the work",detail:"Use the sandbox for the intended bounded QA or execution workflow. Application execution and verification are separate from successful sandbox allocation."}
+            {title:"Review the pinned source and policy",detail:"Confirm the exact commit SHA, policy version/digest and requested test profile."},
+            {title:"Request sandbox provisioning",detail:"Use the one-click Web App action and confirm the request is accepted by the control plane."},
+            {title:"Verify actual allocation",detail:"Record the sandbox ID, authorised runner identity, runtime image, guest state and enforced resource/network configuration."},
+            {title:"Attach execution to the sandbox",detail:"Run the fixture application's existing tests in that sandbox and bind output, status and artifact digests to the shared run."},
+            {title:"Verify teardown",detail:"Cancel or complete the task, then independently inspect host/guest teardown evidence before finalising the receipt."}
           ]}/>
         </>},
         {id:"sandbox-web-controls",title:"Controls the UI should make visible",body:<>
