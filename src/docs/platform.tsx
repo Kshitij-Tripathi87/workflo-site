@@ -1,5 +1,5 @@
 import type { DocGroup } from "./types";
-import { CodeBlock, DataTable, Note, StepList, Tag } from "./types";
+import { CodeBlock, DataTable, Note, StepList } from "./types";
 
 export const platformGroup: DocGroup = {
   title:"Web App, APIs and platform",
