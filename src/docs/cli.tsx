@@ -1,5 +1,5 @@
 import type { DocGroup } from "./types";
-import { CodeBlock, DataTable, Note, StepList, Tag } from "./types";
+import { CodeBlock, DataTable, Note, StepList } from "./types";
 
 export const cliGroup: DocGroup = {
   title: "Run Workflo CLI",
