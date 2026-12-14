@@ -1,5 +1,5 @@
 import type { DocGroup } from "./types";
-import { CodeBlock, DataTable, Note, StepList, Tag } from "./types";
+import { DataTable, Note, StepList, Tag } from "./types";
 
 export const coreGroup: DocGroup = {
   title: "Start here",
