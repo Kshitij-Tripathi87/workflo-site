@@ -27,14 +27,16 @@ function ArticleIndex() {
     <p className="docs-home-lede">The Workflo documentation explains the platform from the first project setup to sandboxed execution, agent orchestration, verification policies and evidence review. It is written for developers, QA engineers, platform teams, enterprise architects and security administrators.</p>
     <div className="docs-home-meta"><span>Product and engineering reference</span><span>Updated {DOCS_UPDATED}</span></div>
     <div className="docs-home-callout">
-      <div><span className="docs-callout-eyebrow">CURRENT PRODUCT STATUS</span><strong>Development preview — production NO-GO</strong><p>The authenticated project-to-admission-inspection journey is tested locally. Customer application execution, hard-crash recovery, Docker image startup, strict isolation, trusted production receipts and independent review remain open.</p></div>
+      <div><span className="docs-callout-eyebrow">CURRENT PRODUCT STATUS · 14 DEC 2026</span><strong>Four usable preview surfaces — production NO-GO</strong><p>The desktop app verifies local manifests; the shared Web App supports the tested team admission and evidence journey; the Python CLI is the usable CLI. The Go CLI remains a pilot. Real application execution, authorised-runner sandbox provisioning, verified teardown, hard-crash recovery, strict isolation and trusted production receipts remain open.</p></div>
       <a href="https://github.com/Kshitij-Tripathi87/workflo/pull/131" target="_blank" rel="noreferrer">View current implementation PR ↗</a>
     </div>
     <div className="docs-home-paths">
-      <Link to="/docs/cli-overview"><span>01 / TERMINAL</span><strong>Run Workflo CLI</strong><p>Install the Python CLI, create a sandboxed execution and inspect a result.</p><b>Start with the CLI guide →</b></Link>
-      <Link to="/docs/webapp-overview"><span>02 / BROWSER</span><strong>Use the Workflo Web App</strong><p>Work with projects, access, policies, run admission and evidence.</p><b>Start with the Web App guide →</b></Link>
-      <Link to="/docs/agents"><span>03 / PLATFORM</span><strong>Understand agents</strong><p>Learn how agents, missions, budgets and the orchestration layer fit together.</p><b>Explore agent architecture →</b></Link>
-      <Link to="/docs/api-overview"><span>04 / BUILD</span><strong>Integrate Workflo</strong><p>Use the control-plane API and understand the planned MCP integration surface.</p><b>Open the API reference →</b></Link>
+      <Link to="/docs/webapp-overview"><span>01 / BROWSER</span><strong>Use the shared Web App</strong><p>Move from team project setup through commit admission, deterministic inspection and evidence review.</p><b>Start with the Web App guide →</b></Link>
+      <Link to="/docs/cli-overview"><span>02 / TERMINAL</span><strong>Use the Python CLI</strong><p>Install the usable CLI, run a development execution and inspect status and evidence.</p><b>Start with the Python CLI guide →</b></Link>
+      <Link to="/docs/desktop-overview"><span>03 / DESKTOP</span><strong>Install Workflo Desktop</strong><p>Use the Windows or macOS preview to verify local JSON/TOML manifests at a pinned commit.</p><b>Open desktop setup →</b></Link>
+      <Link to="/docs/pilot-plan"><span>04 / FIRST QA PILOT</span><strong>Prove one shared run</strong><p>Execute a pinned fixture build and prove pass, failure and cancellation in both usable surfaces.</p><b>Read the pilot plan →</b></Link>
+      <Link to="/docs/agents"><span>05 / PLATFORM</span><strong>Understand agents</strong><p>Learn how agents, missions, budgets and the orchestration layer fit together.</p><b>Explore agent architecture →</b></Link>
+      <Link to="/docs/api-overview"><span>06 / BUILD</span><strong>Integrate Workflo</strong><p>Use the control-plane API and understand the planned MCP integration surface.</p><b>Open the API reference →</b></Link>
     </div>
     <div className="docs-home-groups">
       <div className="docs-section-heading"><span>DOCUMENTATION LIBRARY</span><h2>Find the part of Workflo you need.</h2></div>
