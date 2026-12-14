@@ -1,5 +1,5 @@
 import type { DocGroup } from "./types";
-import { CodeBlock, DataTable, Note, StepList } from "./types";
+import { DataTable, Note, StepList } from "./types";
 
 export const agentsGroup: DocGroup = {
   title:"Agents and orchestration",
