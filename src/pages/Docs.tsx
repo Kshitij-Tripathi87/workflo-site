@@ -32,7 +32,7 @@ function ArticleIndex() {
     </div>
     <div className="docs-home-paths">
       <Link to="/docs/cli-overview"><span>01 / TERMINAL</span><strong>Run Workflo CLI</strong><p>Install the Python CLI, create a sandboxed execution and inspect a result.</p><b>Start with the CLI guide →</b></Link>
-      <Link to="/docs/webapp-overview"><span>02 / BROWSER</span><strong>Use the Workflo Web App</strong><p>Work with projects, access, policies, one-click sandbox creation and evidence.</p><b>Start with the Web App guide →</b></Link>
+      <Link to="/docs/webapp-overview"><span>02 / BROWSER</span><strong>Use the Workflo Web App</strong><p>Work with projects, access, policies, run admission and evidence.</p><b>Start with the Web App guide →</b></Link>
       <Link to="/docs/agents"><span>03 / PLATFORM</span><strong>Understand agents</strong><p>Learn how agents, missions, budgets and the orchestration layer fit together.</p><b>Explore agent architecture →</b></Link>
       <Link to="/docs/api-overview"><span>04 / BUILD</span><strong>Integrate Workflo</strong><p>Use the control-plane API and understand the planned MCP integration surface.</p><b>Open the API reference →</b></Link>
     </div>

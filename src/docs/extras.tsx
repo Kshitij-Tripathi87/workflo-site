@@ -83,20 +83,20 @@ export const extrasGroup: DocGroup = {
       sections:[
         {id:"artifact-list",title:"List run artifacts",body:<>
           <p>The control plane exposes a project-scoped artifact listing route:</p>
-          <CodeBlock title="GET /v1/runs/{run_id}/artifacts" code={"curl https://<control-plane-host>/v1/runs/<run-id>/artifacts \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\""}/>
+          <CodeBlock title="GET /v1/runs/{run_id}/artifacts" code={"curl https://control.example.invalid/v1/runs/00000000-0000-0000-0000-000000000001/artifacts \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\""}/>
           <p>The endpoint verifies that the run belongs to the project associated with the API key. A run ID is not a bearer credential.</p>
         </>},
         {id:"test-results",title:"Read structured test results",body:<>
-          <CodeBlock title="GET /v1/runs/{run_id}/results" code={"curl https://<control-plane-host>/v1/runs/<run-id>/results \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\""}/>
+          <CodeBlock title="GET /v1/runs/{run_id}/results" code={"curl https://control.example.invalid/v1/runs/00000000-0000-0000-0000-000000000001/results \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\""}/>
           <p>Result objects may contain test node IDs, status, duration, markers, control labels, assertion text and error details. Treat captured assertion and error text as potentially sensitive.</p>
         </>},
         {id:"report-link",title:"Report route",body:<>
-          <CodeBlock title="GET /v1/runs/{run_id}/report" code={"curl https://<control-plane-host>/v1/runs/<run-id>/report \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\""}/>
+          <CodeBlock title="GET /v1/runs/{run_id}/report" code={"curl https://control.example.invalid/v1/runs/00000000-0000-0000-0000-000000000001/report \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\""}/>
           <Note kind="warning" title="Current implementation note">The inspected handler returns a report-path placeholder. It is not confirmed as a durable, production object-storage download contract. Do not build a production report-download integration around that field until the storage and access behaviour is implemented and accepted.</Note>
         </>},
         {id:"audit",title:"Read audit events",body:<>
           <p><code>GET /v1/audit/events</code> reads the caller's project audit events and requires the <code>admin</code> scope. It accepts an optional action filter and a limit from 1 to 1000. The route is project-scoped and read-only.</p>
-          <CodeBlock title="List recent audit events" code={"curl \"https://<control-plane-host>/v1/audit/events?limit=100\" \\\n  -H \"X-API-Key: $WORKFLO_ADMIN_KEY\""}/>
+          <CodeBlock title="List recent audit events" code={"curl \"https://control.example.invalid/v1/audit/events?limit=100\" \\\n  -H \"X-API-Key: $WORKFLO_ADMIN_KEY\""}/>
         </>},
         {id:"org-ops",title:"Organisation export and deletion",body:<>
           <p>The organisation API includes user-token-protected export and deletion operations. They operate only on the caller's own organisation. Export returns organisation, project and run summary data without returning plaintext credentials. Deletion removes the organisation and associated project resources and records an erasure event.</p>
@@ -104,7 +104,7 @@ export const extrasGroup: DocGroup = {
         </>},
         {id:"receipt-check",title:"Receipt verification",body:<>
           <p>The Python CLI has an offline verification command that accepts a receipt, public key and evidence directory. Obtain the public key from a trusted channel, compare its fingerprint and preserve the receipt and evidence bundle together.</p>
-          <CodeBlock title="Offline verification" code={"workflo verify --receipt <receipt.json> --pubkey <receipt-key.pub.pem> --evidence <evidence-directory>"}/>
+          <CodeBlock title="Offline verification" code={"workflo verify --receipt ./receipt.json --pubkey ./receipt-key.pub.pem --evidence ./evidence"}/>
           <p>Offline verification checks the supplied claims and evidence. It does not rerun the application, prove that the test suite was complete or establish that the signer key was held in a production-approved custody boundary.</p>
         </>}
       ]

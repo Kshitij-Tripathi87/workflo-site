@@ -18,21 +18,21 @@ export const platformGroup: DocGroup = {
             {title:"Create or open a project",detail:"The project groups the repository, policy, people and execution history."},
             {title:"Invite teammates and assign access",detail:"Project access is granted according to role and permission."},
             {title:"Configure and pin the verification policy",detail:"The project selects the policy and environment requirements that should govern the work."},
-            {title:"Create a sandbox",detail:"Use the one-click sandbox creation action from the Web App and select the available project / runtime configuration."},
+            {title:"Submit a run",detail:"Use Submit run as a Developer with project access and a pinned policy. Check the admission record and run state."},
             {title:"Submit the revision and inspect work",detail:"A user submits the commit and follows the run, agent inspection, activity, budget and evidence."},
             {title:"Review decisions and intelligence",detail:"Use the decision and intelligence surfaces to understand the findings and determine what requires attention."}
           ]}/>
         </>},
         {id:"webapp-current",title:"Current working product capabilities",body:<>
           <p>The 14 December local journey exercised sign-in, project creation, Developer invitation and access, verification policy pinning, Git commit submission, admission inspection, activity / budget / evidence inspection, retry after a lost response, graceful application restart, tamper rejection and access revocation.</p>
-          <p>The current working product also exposes decision and intelligence functionality and a one-click sandbox creation path. These capabilities should still be read alongside the release gates: the admission inspection agent does not run customer tests, and production execution is not yet qualified.</p>
+          <p>The <a href="https://github.com/Kshitij-Tripathi87/workflo/blob/5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb/docs/pilot/evidence/MISSION-RELIABILITY/REPORT.md">pinned local acceptance report</a> covers run admission and deterministic inspection. Web sandbox provisioning and broader decision features have separate acceptance work.</p>
           <DataTable headers={["Area","Current interpretation"]} rows={[
             ["Projects and access","Authenticated local journey exercised; role and project boundaries covered in focused tests."],
             ["Verification policy","Policy configuration and pinning exercised in the local workflow."],
-            ["Sandbox creation","CLI command path and one-click browser path available in the working product; runtime acceptance is a separate question."],
+            ["Sandbox creation","The Python CLI documents a development execution path. Web provisioning is a preview design with separate acceptance work."],
             ["Runs and admission","Revision-pinned admission and the inspection mission are exercised; admission is not application QA."],
             ["Activity, budget and evidence","Inspection surfaces exercised; some physical resource measurements remain unavailable in the local mission report."],
-            ["Decision and intelligence","Marked implemented in the current product status."],
+            ["Decision and intelligence","Admission consistency is verified in the pinned build. Broader decision workflows have separate acceptance work."],
             ["Production application execution","Not yet qualified on an authorised runner."]
           ]}/>
         </>},
@@ -69,7 +69,9 @@ export const platformGroup: DocGroup = {
           ]}/>
         </>},
         {id:"local-create-env",title:"1. Create the local Python environment",body:<>
-          <p>Run the following commands from the Workflo repository root.</p>
+          <p>Check out the revision used in the <a href="https://github.com/Kshitij-Tripathi87/workflo/blob/5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb/docs/pilot/evidence/MISSION-RELIABILITY/REPORT.md">pinned local acceptance report</a>. Run the following commands from the Workflo repository root.</p>
+          <CodeBlock title="Pin the tested revision" code={"git checkout --detach 5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb"}/>
+          <p>Set up the launcher environment.</p>
           <CodeBlock title="Terminal — repository root" code={"python3.12 -m venv .venv\n.venv/bin/python -m pip install --only-binary=:all: -r scripts/requirements-local.txt\n.venv/bin/python -m playwright install chromium"}/>
           <p>If a compatible Chromium installation is already present, you can point the launcher to its absolute path using the CHROMIUM environment variable instead of installing the Playwright browser.</p>
         </>},
@@ -112,18 +114,18 @@ export const platformGroup: DocGroup = {
       ]
     },
     {
-      slug:"sandbox-web",title:"Create a sandbox from the Web App",summary:"Use the browser workflow to create a sandbox for a project without writing a CLI command.",status:"preview",
+      slug:"sandbox-web",title:"Web App sandbox provisioning",summary:"Preview design for requesting a sandbox and tracking provisioning.",status:"design",
       sections:[
         {id:"sandbox-web-purpose",title:"One-click sandbox creation",body:<>
-          <p>The working Workflo Web App exposes a one-click sandbox creation path. It is intended for developers and QA engineers who want to prepare a controlled execution environment through the project workspace instead of constructing the request in a terminal.</p>
+          <p>One-click provisioning is a preview design for preparing a QA environment from a project workspace. The <a href="https://github.com/Kshitij-Tripathi87/workflo/blob/5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb/docs/pilot/evidence/MISSION-RELIABILITY/REPORT.md">pinned local acceptance report</a> verifies <strong>Submit run</strong> and <strong>Run admission inspection</strong>. It does not record a sandbox being provisioned through the dashboard.</p>
           <p>The web action is a convenience surface over the same underlying policy, project, environment and runtime constraints. It should not create a less-governed sandbox than the CLI path.</p>
         </>},
-        {id:"sandbox-web-steps",title:"Typical browser workflow",body:<>
+        {id:"sandbox-web-steps",title:"Proposed browser workflow",body:<>
           <StepList items={[
             {title:"Open the project",detail:"Sign in and choose the project that owns the repository and policy."},
             {title:"Review repository and policy",detail:"Confirm the source, revision, verification policy and environment that should be used."},
             {title:"Choose the sandbox configuration",detail:"Select the available runtime profile, image / pool and resource bounds exposed in the current environment."},
-            {title:"Create the sandbox",detail:"Use the one-click sandbox creation action. The request should be validated against project permissions and policy before resources are provisioned."},
+            {title:"Create the sandbox",detail:"The proposed action submits a provisioning request. The request should be validated against project permissions and policy before resources are provisioned."},
             {title:"Inspect sandbox state",detail:"Review the generated identifier, current state, assigned environment and any startup or provisioning errors."},
             {title:"Submit or attach the work",detail:"Use the sandbox for the intended bounded QA or execution workflow. Application execution and verification are separate from successful sandbox allocation."}
           ]}/>
@@ -141,7 +143,7 @@ export const platformGroup: DocGroup = {
           ]}/>
         </>},
         {id:"sandbox-web-limits",title:"Sandbox creation is not proof of execution",body:<>
-          <Note kind="warning" title="A provisioned sandbox is not a qualified production runner">The product supports sandbox creation in the CLI and the Web App. Production use still requires the authorised runner, approved Firecracker/KVM isolation, verified network and resource enforcement, independent teardown and trusted receipt acceptance. Those production gates remain open.</Note>
+          <Note kind="warning" title="A provisioned sandbox is not a qualified production runner">Production use requires the authorised runner, approved Firecracker/KVM isolation, verified network and resource enforcement, independent teardown and trusted receipt acceptance. Those production gates remain open.</Note>
           <p>Do not infer that a customer application has been executed merely because the UI shows a sandbox as created or ready. Inspect the associated run and its evidence.</p>
         </>}
       ]
@@ -182,7 +184,7 @@ export const platformGroup: DocGroup = {
         </>},
         {id:"api-base",title:"Base paths",body:<>
           <p>The versioned application API is mounted under <code>/v1</code>. The application also exposes root-level OAuth compatibility paths under <code>/oauth</code> for supported device clients. Use the HTTPS origin for the environment you have been provisioned.</p>
-          <CodeBlock title="Set the API origin" code={"export WORKFLO_API_BASE_URL=https://<control-plane-host>"}/>
+          <CodeBlock title="Set the API origin" code={"export WORKFLO_API_BASE_URL=https://control.example.invalid"}/>
         </>},
         {id:"api-auth",title:"Request authentication",body:<>
           <DataTable headers={["Header","Used for"]} rows={[
@@ -221,7 +223,7 @@ export const platformGroup: DocGroup = {
           <p>The schema names probe groups including <code>test</code>, <code>deep-test</code>, <code>aggressive-test</code>, <code>web</code> and <code>security</code>. Actual availability depends on the deployed worker images, policies and runtime profile.</p>
         </>},
         {id:"run-status",title:"Read run status",body:<>
-          <CodeBlock title="Poll the run" code={"curl https://<control-plane-host>/v1/runs/<run-id> \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\""}/>
+          <CodeBlock title="Poll the run" code={"curl https://control.example.invalid/v1/runs/00000000-0000-0000-0000-000000000001 \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\""}/>
           <DataTable headers={["Status","Meaning"]} rows={[
             ["queued","The request was admitted and is waiting for dispatch."],
             ["running","A worker is executing the request."],
@@ -250,7 +252,7 @@ export const platformGroup: DocGroup = {
         </>},
         {id:"api-key",title:"Project API keys",body:<>
           <p>Project API keys authenticate automation through the <code>X-API-Key</code> header. A key is associated with a project and a set of scopes. Give each CI job only the permissions required by that job.</p>
-          <CodeBlock title="Authenticated request" code={"curl https://<control-plane-host>/v1/runs \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\" \\\n  -H \"Content-Type: application/json\""}/>
+          <CodeBlock title="Authenticated request" code={"curl https://control.example.invalid/v1/runs \\\n  -H \"X-API-Key: $WORKFLO_API_KEY\" \\\n  -H \"Content-Type: application/json\""}/>
           <p>The raw key is returned only at creation time. The inspected control-plane implementation disables the key-creation endpoint in production; production bootstrap is an operator-controlled operation.</p>
         </>},
         {id:"device-flow",title:"OAuth device authorisation",body:<>

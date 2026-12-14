@@ -48,7 +48,7 @@ export const cliGroup: DocGroup = {
           ]}/>
         </>},
         {id:"clone",title:"1. Clone Workflo",body:<>
-          <CodeBlock title="Terminal" code={"git clone https://github.com/Kshitij-Tripathi87/workflo.git\ncd workflo"}/>
+          <CodeBlock title="Terminal" code={"git clone https://github.com/Kshitij-Tripathi87/workflo.git\ncd workflo\ngit checkout --detach 5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb"}/>
           <p>Commands in this guide are run from the Workflo repository root unless the step explicitly changes directory.</p>
         </>},
         {id:"venv",title:"2. Create and activate a virtual environment",body:<>
@@ -74,23 +74,23 @@ export const cliGroup: DocGroup = {
         {id:"preview",title:"6. Preview before running",body:<>
           <p>Use a dry run to validate the selected source, profile and resource settings without creating a Docker container or executing tests.</p>
           <CodeBlock title="Preview a local repository" code={"workflo run --path . --test --dry-run"}/>
-          <CodeBlock title="Preview a remote Git repository" code={"workflo run \\\n  --repo https://github.com/example/application.git \\\n  --commit-sha <full-commit-sha> \\\n  --test --security --dry-run"}/>
+          <CodeBlock title="Preview a remote Git repository" code={"workflo run \\\n  --repo https://github.com/example/application.git \\\n  --commit-sha 0123456789abcdef0123456789abcdef01234567 \\\n  --test --security --dry-run"}/>
           <p>Read the plan before proceeding. For reproducible QA, pin a full commit SHA rather than relying on a branch that may move.</p>
         </>},
         {id:"execute",title:"7. Create a sandbox and execute the requested checks",body:<>
           <p>In the Python CLI workflow, sandbox creation is part of the run operation. The CLI resolves the run specification, prepares the configured execution environment and asks the executor to create the sandbox before the checks begin.</p>
           <CodeBlock title="Run surface tests in the local development profile" code={"workflo run --path . --test"}/>
-          <CodeBlock title="Run tests plus security probes" code={"workflo run \\\n  --repo https://github.com/example/application.git \\\n  --commit-sha <full-commit-sha> \\\n  --test --security \\\n  --timeout 600 --memory 2048 --cpu 2.0"}/>
+          <CodeBlock title="Run tests plus security probes" code={"workflo run \\\n  --repo https://github.com/example/application.git \\\n  --commit-sha 0123456789abcdef0123456789abcdef01234567 \\\n  --test --security \\\n  --timeout 600 --memory 2048 --cpu 2.0"}/>
           <p>For a web application, provide the start command and port when selecting the web tier.</p>
-          <CodeBlock title="Run the web probe tier" code={"workflo run \\\n  --repo https://github.com/example/application.git \\\n  --commit-sha <full-commit-sha> \\\n  --web \\\n  --start-command \"python app.py\" \\\n  --port 5000"}/>
+          <CodeBlock title="Run the web probe tier" code={"workflo run \\\n  --repo https://github.com/example/application.git \\\n  --commit-sha 0123456789abcdef0123456789abcdef01234567 \\\n  --web \\\n  --start-command \"python app.py\" \\\n  --port 5000"}/>
           <Note kind="warning" title="Runtime profile matters">The current Docker and Linux namespace/bubblewrap paths are development and CI execution paths. They are not accepted substitutes for the Firecracker/KVM production isolation gate. Do not use this development guide as approval to run untrusted customer code in production.</Note>
         </>},
         {id:"status-verify",title:"8. Inspect the run and verify evidence",body:<>
           <CodeBlock title="Show the latest run state" code={"workflo status"}/>
-          <CodeBlock title="Inspect a specific run state" code={"workflo status --run <run-id>"}/>
-          <CodeBlock title="Inspect a receipt" code={"workflo inspect <receipt.json>"}/>
+          <CodeBlock title="Inspect a specific run state" code={"workflo status --run 00000000-0000-0000-0000-000000000001"}/>
+          <CodeBlock title="Inspect a receipt" code={"workflo inspect ./receipt.json"}/>
           <p>Where the run produced a receipt and evidence bundle, verify it with the relevant trusted public key.</p>
-          <CodeBlock title="Offline receipt verification" code={"workflo verify \\\n  --receipt <receipt.json> \\\n  --pubkey <receipt-key.pub.pem> \\\n  --evidence <evidence-directory>"}/>
+          <CodeBlock title="Offline receipt verification" code={"workflo verify \\\n  --receipt ./receipt.json \\\n  --pubkey ./receipt-key.pub.pem \\\n  --evidence ./evidence"}/>
           <p>Verification checks the signed claims and the evidence supplied to the verifier. It does not prove that the tests were exhaustive or that the application contains no defects.</p>
         </>},
         {id:"python-limits",title:"Current limitations",body:<>
@@ -102,7 +102,7 @@ export const cliGroup: DocGroup = {
       slug:"cli-go",title:"Native Go CLI — development pilot",summary:"Build and use the native client for sign-in, diagnostics and dry-run preview.",status:"preview",
       sections:[
         {id:"go-role",title:"What the Go CLI currently does",body:<>
-          <p>The Go-native CLI is an incremental client pilot. It provides help and version output, OAuth device authentication, basic diagnostics and an offline dry-run preview. It is not yet the full sandbox creation or execution client.</p>
+          <p>The Go-native CLI is an incremental client pilot. Replace example domains, commit SHAs, run IDs and file paths with values from your own checkout and environment before running the examples. It provides help and version output, OAuth device authentication, basic diagnostics and an offline dry-run preview. It is not yet the full sandbox creation or execution client.</p>
           <DataTable headers={["Capability","Status"]} rows={[
             ["Help and version","Implemented in the pilot."],
             ["auth login / status / logout","Implemented using the control-plane OAuth device endpoints."],
@@ -116,18 +116,18 @@ export const cliGroup: DocGroup = {
           <p>The checked-in Go module declares Go 1.25.5. You also need the repository source and a supported operating-system credential vault for refresh-token storage: macOS Keychain, Windows Credential Manager or Linux Secret Service.</p>
         </>},
         {id:"go-build",title:"Build and test from source",body:<>
-          <CodeBlock title="Terminal" code={"git clone https://github.com/Kshitij-Tripathi87/workflo.git\ncd workflo/apps/workflo-cli-go\ngo test ./...\ngo run ./cmd/workflo --help\ngo run ./cmd/workflo --version"}/>
+          <CodeBlock title="Terminal" code={"git clone https://github.com/Kshitij-Tripathi87/workflo.git\ncd workflo\ngit checkout --detach 5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb\ncd apps/workflo-cli-go\ngo test ./...\ngo run ./cmd/workflo --help\ngo run ./cmd/workflo --version"}/>
         </>},
         {id:"go-auth",title:"Sign in with device authorization",body:<>
           <p>For a hosted environment, configure the HTTPS control-plane URL and start the device flow.</p>
-          <CodeBlock title="Linux / macOS / WSL2" code={"export WORKFLO_AUTH_BASE_URL=https://<control-plane-host>\ngo run ./cmd/workflo auth login\ngo run ./cmd/workflo auth status"}/>
-          <CodeBlock title="Windows PowerShell" code={"$env:WORKFLO_AUTH_BASE_URL = \"https://<control-plane-host>\"\ngo run ./cmd/workflo auth login\ngo run ./cmd/workflo auth status"}/>
+          <CodeBlock title="Linux / macOS / WSL2" code={"export WORKFLO_AUTH_BASE_URL=https://control.example.invalid\ngo run ./cmd/workflo auth login\ngo run ./cmd/workflo auth status"}/>
+          <CodeBlock title="Windows PowerShell" code={"$env:WORKFLO_AUTH_BASE_URL = \"https://control.example.invalid\"\ngo run ./cmd/workflo auth login\ngo run ./cmd/workflo auth status"}/>
           <p>Approve the displayed user code in the browser. The CLI does not handle the account password. Refresh credentials are stored only in the OS credential vault. There is deliberately no plaintext file fallback.</p>
           <CodeBlock title="Log out" code={"go run ./cmd/workflo auth logout"}/>
         </>},
         {id:"go-doctor",title:"Run diagnostics",body:<>
           <CodeBlock title="Local diagnostics" code={"go run ./cmd/workflo doctor --json"}/>
-          <CodeBlock title="Check control-plane health" code={"go run ./cmd/workflo doctor --control-plane https://<control-plane-host> --json"}/>
+          <CodeBlock title="Check control-plane health" code={"go run ./cmd/workflo doctor --control-plane https://control.example.invalid --json"}/>
           <p>A successful health request confirms only that the health endpoint responded. It does not establish authentication, run admission, runner eligibility or isolation.</p>
         </>},
         {id:"go-preview",title:"Preview a run",body:<>
@@ -216,7 +216,7 @@ export const cliGroup: DocGroup = {
         </>},
         {id:"sandbox-cli-create",title:"Create and run the sandbox",body:<>
           <CodeBlock title="Create a local development execution" code={"workflo run --path . --test"}/>
-          <CodeBlock title="Create a revision-pinned repository execution" code={"workflo run \\\n  --repo https://github.com/example/application.git \\\n  --commit-sha <full-commit-sha> \\\n  --test --security"}/>
+          <CodeBlock title="Create a revision-pinned repository execution" code={"workflo run \\\n  --repo https://github.com/example/application.git \\\n  --commit-sha 0123456789abcdef0123456789abcdef01234567 \\\n  --test --security"}/>
           <p>Choose the test profile required by the job. For a web task, use <code>--web</code> and provide the application start command and port. Configure the worker image and resource ceilings as required by the environment.</p>
         </>},
         {id:"sandbox-cli-inspect",title:"Inspect and clean up",body:<>

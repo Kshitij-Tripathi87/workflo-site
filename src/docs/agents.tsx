@@ -179,7 +179,7 @@ export const agentsGroup: DocGroup = {
       ]
     },
     {
-      slug:"decisions-intelligence",title:"Decision and intelligence",summary:"How Workflo presents findings, context and verification decisions for people to review.",status:"implemented",
+      slug:"decisions-intelligence",title:"Decision and intelligence",summary:"How Workflo presents findings, context and verification decisions for people to review.",status:"preview",
       sections:[
         {id:"decision-layer",title:"The decision layer",body:<>
           <p>The Workflo product includes a decision layer that helps teams interpret verification findings and decide what they mean for the next engineering action. It should make its inputs, assumptions, policy basis, confidence and unresolved questions visible rather than hide them behind a single unexplained status.</p>
@@ -203,7 +203,7 @@ export const agentsGroup: DocGroup = {
           <ul><li>It must not turn an unexecuted run into a passing QA result.</li><li>It must not treat an admission inspection as application test coverage.</li><li>It must not claim a receipt is trusted when the signature, key provenance or evidence chain has not been verified.</li><li>It must not make production changes or release decisions outside an explicitly authorised workflow.</li><li>It must not conceal contradictions between agents or evidence sources.</li></ul>
         </>},
         {id:"decision-status",title:"Availability and current boundary",body:<>
-          <Note kind="success" title="Product status">Decision and intelligence are marked implemented in the current product working status. They sit alongside the execution and evidence layers. The 14 December mission-reliability evidence still keeps the overall release NO-GO because real application execution, strict isolation, trusted receipts and production operations are not yet qualified.</Note>
+          <Note kind="success" title="Product status">The <a href="https://github.com/Kshitij-Tripathi87/workflo/blob/5d40f7cc3b822db8101bf6d0ffa3d100ef0433bb/docs/pilot/evidence/MISSION-RELIABILITY/REPORT.md">pinned local acceptance report</a> verifies deterministic admission inspection. Broader decision workflows have separate acceptance work. The 14 December mission-reliability evidence still keeps the overall release NO-GO because real application execution, strict isolation, trusted receipts and production operations are not yet qualified.</Note>
         </>}
       ]
     }
