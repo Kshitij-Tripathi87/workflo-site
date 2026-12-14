@@ -4,7 +4,7 @@ import { Navbar } from "../landing/Navbar";
 import { Footer } from "../landing/Footer";
 import { DOC_GROUPS, ALL_DOCS, DOCS_UPDATED } from "../docs/catalog";
 import type { DocArticle, DocStatus } from "../docs/types";
-import "./docs.css";
+import "../docs/docs.css";
 
 function statusLabel(status: DocStatus) {
   switch (status) {
